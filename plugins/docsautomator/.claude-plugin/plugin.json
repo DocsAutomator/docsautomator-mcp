@@ -1,7 +1,7 @@
 {
   "name": "docsautomator",
-  "description": "Works with the DocsAutomator connector, which sets up document automations from your own templates and data. Adds a skill to send a quote for acceptance.",
-  "version": "1.2.2",
+  "description": "Works with the DocsAutomator connector. Adds a skill that sends documents from your own templates for signature or acceptance, and sets up an automation only when one is needed.",
+  "version": "1.3.0",
   "author": { "name": "DocsAutomator", "email": "support@docsautomator.co" },
   "homepage": "https://docsautomator.co/features/ai-and-agents/"
 }

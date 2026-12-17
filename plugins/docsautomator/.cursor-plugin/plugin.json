@@ -1,7 +1,7 @@
 {
   "name": "docsautomator",
   "displayName": "DocsAutomator",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Document generation from your own templates and data. Set it up once; DocsAutomator then makes each document from your data.",
   "author": {
     "name": "DocsAutomator",
