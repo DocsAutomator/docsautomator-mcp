@@ -65,7 +65,7 @@ Use the address `https://mcp.docsautomator.co/mcp` with streamable HTTP. Sign in
 
 **Claude Code skill**
 
-To add the "Send a quote for acceptance" skill, install this repository as a plugin. The plugin holds the skill only; the tools come from the Claude directory connector above.
+To add the DocsAutomator skill, install this repository as a plugin. The skill sends one document from a template for signature or acceptance, and sets up an automation only when the documents must start on their own or the signed PDF goes back to a record. The plugin holds the skill only; the tools come from the Claude directory connector above.
 
 ```
 /plugin marketplace add DocsAutomator/docsautomator-mcp

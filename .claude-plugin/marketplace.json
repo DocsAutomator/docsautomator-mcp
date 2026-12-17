@@ -11,7 +11,7 @@
     {
       "name": "docsautomator",
       "source": "./plugins/docsautomator",
-      "description": "Works with the DocsAutomator connector, which sets up document automations from your own templates and data. Adds a skill to send a quote for acceptance."
+      "description": "Works with the DocsAutomator connector. Adds a skill that sends documents from your own templates for signature or acceptance, and sets up an automation only when one is needed."
     }
   ]
 }
