@@ -42,7 +42,7 @@ Most requests need only a template. One document is one call: `create_document` 
    Ask for every value in `fields` that you do not have yet, in one question, before the test.
 2. **Fill and test.** Call `create_document` with:
    - `templateId`;
-   - `data`: every field's value, as it should print, for example `"$2,400.00"` and `"15 January 2027"`. A one-off send applies no number or date formats. Priced lines go in `line_items_1` as a list of rows with the keys the template's table uses. `""` leaves a field blank on purpose;
+   - `data`: every field's value, as it should print, for example `"$2,400.00"` and `"15 January 2027"`. A one-off send applies no number or date formats. Priced lines go in `line_items_1` as a list of rows with the keys the template's table uses. Never pass `""`: a field the user says to leave empty goes in `blank`, for example `blank: ["phone"]`;
    - `closeType`: `"acceptance"` or `"signature"` (acceptance works with Word and Google Docs templates; a PDF template closes by signature);
    - `recipients`: `[{ signer: 1, email, name }]`, and `signer: 2` when the user countersigns;
    - `mode: "test"`;
