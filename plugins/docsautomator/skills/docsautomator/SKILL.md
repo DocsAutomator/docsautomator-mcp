@@ -27,7 +27,7 @@ Most requests need only a template. One document is one call: `create_document` 
 5. **Offer signing or acceptance on every quote or contract.** A quote or proposal usually closes by acceptance: the customer reads it and taps Accept. A contract, agreement or offer letter usually closes by signature. Ask when it is not clear.
 6. **Offer an automation only when it earns its place.** Offer to set one up when:
    - what starts the document can only say "go, for this record": an Airtable button or automation, Zapier, Make, n8n or a schedule;
-   - the user wants the signed PDF filed back to a record. This is always an automation, never a one-off send, also when the tool is not connected to DocsAutomator yet. Give the user the connect link that `get_data_source` answers with, and set up the automation once it is connected. Do not send a one-off instead;
+   - the user wants the signed PDF filed back to a record. This is always an automation, never a one-off send, also when the tool is not connected to DocsAutomator yet. Give the user the connect link that `get_data_source` answers with, and set up the automation once it is connected. Do not send or offer a one-off instead, not even a test;
    - the user asks for a saved setup;
    - or the send result shows `liveSendsOfTemplateLast30Days` of 3 or more, which means this is the third live send of the same template within 30 days. Offer it once for that template in the conversation, in one sentence, and carry on with the send either way.
 7. **Copy before you edit a variant.** When the user wants a version for another case (another language, another client type), copy the template first with `set_template` and `copyOf: <templateId>`, then edit the copy. The original stays as it is.
