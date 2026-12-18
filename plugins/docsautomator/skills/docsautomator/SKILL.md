@@ -45,12 +45,13 @@ Most requests need only a template. One document is one call: `create_document` 
    - `data`: every field's value, as it should print, for example `"$2,400.00"` and `"15 January 2027"`. A one-off send applies no number or date formats. Priced lines go in `line_items_1` as a list of rows with the keys the template's table uses. Never pass `""`: a field the user says to leave empty goes in `blank`, for example `blank: ["phone"]`;
    - `closeType`: `"acceptance"` or `"signature"` (acceptance works with Word and Google Docs templates; a PDF template closes by signature);
    - `recipients`: `[{ signer: 1, email, name }]`, and `signer: 2` when the user countersigns;
+   - `signingOrder: "sequential"` when the user names an order, for example "Anna first, then Ben": they get the email one after another, in the order of `recipients`. Left out, everyone gets it at once. An order is no reason for an automation;
    - `mode: "test"`;
    - for a PDF template sent for signature only: `fields`, for example `[{ signer: 1, type: "signature", anchor: "Accepted by" }]`, where `anchor` is text printed where they sign. Word and Google Docs templates sign at their `{{esign.signature_N}}` tags.
 3. **Send it live** after the yes from rule 4: the same call with `mode: "live"`. When the test answer has `leftEmptyInText`, those fields sit inside a sentence or next to a label that still prints, for example "With over years of experience". Before you ask for the yes, read each line to the user and offer a value or a template edit.
-4. **Report.** Say who got the email, whether it is for signature or acceptance, and that you can report when it is done.
+4. **Report.** Say who got the email, whether it is for signature or acceptance, and that you can report when it is done. In order, only the first person has the email now; the next gets it after the one before signs or accepts.
 
-**Send again.** For "the same as last time" or "again with the new date", call `create_document` with `templateId` and `like: "last"`. It starts from the last send of that template (values, recipients, close, email and language) with the call's `data` and `recipients` on top. For a different customer, pass all of that customer's values and recipients, so nothing from the last customer stays.
+**Send again.** For "the same as last time" or "again with the new date", call `create_document` with `templateId` and `like: "last"`. It starts from the last send of that template (values, recipients, order, close, email and language) with the call's `data` and `recipients` on top. For a different customer, pass all of that customer's values and recipients, so nothing from the last customer stays.
 
 ## Follow up
 
